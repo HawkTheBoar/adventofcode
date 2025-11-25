@@ -17,19 +17,16 @@ fn solve(cal: &Calibration) -> bool {
         .try_into()
         .expect("Couldnt convert N into u32");
     for i in 0..(2_u32.pow(n)) {
-        let mut sum = 0;
-        for (j, num) in cal.numbers.iter().enumerate() {
-            if j == 0 {
-                sum = *num;
-                continue;
-            }
-            if (1 << (j - 1)) & i == 0 {
-                sum += *num;
+        let mut iter = cal.numbers.iter();
+        let mut res = *iter.next().unwrap();
+        for (j, num) in iter.enumerate() {
+            if (1 << j) & i == 0 {
+                res += *num;
             } else {
-                sum *= *num;
+                res *= *num;
             }
         }
-        if sum == cal.res {
+        if res == cal.res {
             return true;
         }
     }
